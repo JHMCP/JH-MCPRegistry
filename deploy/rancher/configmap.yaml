@@ -1,0 +1,30 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: mcp-registry-config
+  namespace: mcp-registry
+  labels:
+    app: mcp-registry
+data:
+  # Database configuration
+  MCP_REGISTRY_DATABASE_HOST: "postgresql"
+  MCP_REGISTRY_DATABASE_PORT: "5432"
+  MCP_REGISTRY_DATABASE_NAME: "mcp_registry"
+  MCP_REGISTRY_DATABASE_USER: "mcp_registry"
+  
+  # Server configuration
+  MCP_REGISTRY_PORT: "8080"
+  MCP_REGISTRY_HOST: "0.0.0.0"
+  
+  # CORS configuration - Required for GitHub Copilot access
+  MCP_REGISTRY_CORS_ALLOWED_ORIGINS: "*"
+  MCP_REGISTRY_CORS_ALLOWED_METHODS: "GET,OPTIONS"
+  MCP_REGISTRY_CORS_ALLOWED_HEADERS: "Authorization,Content-Type"
+  
+  # Registry settings
+  MCP_REGISTRY_ENABLE_REGISTRY_VALIDATION: "true"
+  MCP_REGISTRY_SEED_FROM: "https://registry.modelcontextprotocol.io/v0.1/servers"
+  
+  # Logging
+  MCP_REGISTRY_LOG_LEVEL: "info"
+

@@ -1,0 +1,20 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+namespace: mcp-registry
+
+resources:
+  - namespace.yaml
+  - postgresql-secret.yaml
+  - postgresql-pvc.yaml
+  - postgresql-deployment.yaml
+  - postgresql-service.yaml
+  - configmap.yaml
+  - registry-deployment.yaml
+  - registry-service.yaml
+  - registry-ingress.yaml
+
+commonLabels:
+  managed-by: rancher
+  project: mcp-registry
+
